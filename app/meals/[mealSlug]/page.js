@@ -4,6 +4,18 @@ import { notFound } from "next/navigation";
 import { getMeal } from "@/lib/meals";
 import classes from "./page.module.css";
 
+export const generateMetadata = async ({ params }) => {
+  const { mealSlug } = await params;
+
+  if (!mealSlug) {
+    notFound();
+  }
+  return {
+    title: mealSlug,
+    description: mealSlug.summary,
+  };
+};
+
 const MealDetailsPage = async ({ params }) => {
   const { mealSlug } = await params;
 
